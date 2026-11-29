@@ -43,7 +43,52 @@
   <h1>开源侦探社 · 案件档案</h1>
   <p class="sub">每周一桩短案：周一发案、周三追加线索、周日揭晓真相。案情是虚构的，线索里的数据是真的，都能查到。</p>
   <div class="how">玩法：<b>周一</b>发案情与前三条线索，<b>周三</b>追加两条线索，<b>周日</b>揭晓真相并逐条复盘每条线索当时指向哪、哪条是烟雾弹。每案破后，完整档案（案情、全部线索、真相、复盘）归档在此页。</div>
-  <p class="stats">已破 1 案 · 待破 0 案</p>
+  <p class="stats">已破 2 案 · 待破 0 案</p>
+
+  <div class="case" id="case-002">
+    <div class="date">案件 002 · 发案 2026-11-23 · 追加线索 2026-11-25 · 揭晓 2026-11-29<span class="badge closed">已破</span></div>
+    <div class="title"><span class="no">No.002</span>换钥匙的人</div>
+
+    <h3>案情</h3>
+    <p>维护者“白夜”失踪了。</p>
+    <p>他独自维护着一个 Claude Code 红队技能包仓库 baiye/redline-skills。最后一次提交停在今天凌晨 02:47，只有一行：<b>chore: rotate keys</b>。</p>
+    <p>他换了所有的钥匙，然后人就没了——没有新 issue、没有告别帖、没有交接说明，仓库还开着，人却从开源世界里消失了。</p>
+    <p>他是卷走了什么跑路了？被安全厂商招安了？还是……根本就没离开过？</p>
+
+    <h3>线索</h3>
+    <div class="clue">
+      <p><b>线索一：</b>失踪的同一夜，GitHub Python 日榜头条 elementalsouls/Claude-BugHunter 单日 +1,716⭐ 断层登顶，总星 17,862（实查 17,901）、fork 1,974（实查 1,977）。82 个技能、15 条斜杠命令、681 个源自真实披露报告的漏洞模式——白夜失踪的那一夜，正是“红队技能包”最热的一夜。</p>
+      <p class="tag">来源：GitHub 趋势日报 2026-11-23，2026-11-23 09:54 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索二：</b>同日上榜的 HKUDS/CLI-Anything，总星 62,792（实查 62,814）、fork 5,701（实查 5,702），单日 +699⭐。口号是“Making ALL Software Agent-Native”——让所有软件都变成 Agent 能直接使唤的命令行。白夜的最后一提交是 <b>chore: rotate keys</b>：换钥匙，是把门锁上，还是把钥匙交出去？</p>
+      <p class="tag">来源：GitHub 趋势日报 2026-11-23，2026-11-23 09:54 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索三：</b>同日上榜第二的 XiaoYouChR/Ghost-Downloader-3，总星 15,171（实查 15,195）、fork 913（实查 914），单日 +701⭐，号称“The only downloader you need”——下载器的集大成者，什么都能下、什么都留得住。白夜失踪前，是不是先把什么都下载走了？<span class="badge herring">烟雾弹</span></p>
+      <p class="tag">来源：GitHub 趋势日报 2026-11-23，2026-11-23 09:54 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索四：</b>白夜最后一次提交后 40 分钟——2026-11-23 凌晨 03:27，一个注册于当夜 03:12 的新账号 keyholder-0 fork 了 baiye/redline-skills。零关注、零其他仓库、默认头像；fork 之后至今没有任何公开提交、issue 或 PR，只是把仓库整份复制走了一份。<span class="badge fiction">虚构案情元素</span></p>
+    </div>
+    <div class="clue">
+      <p><b>线索五：</b>白夜最后一提交的提交信息只有一行 <b>chore: rotate keys</b>，但 diff 里还藏着一处改动——README 底部多了一条 HTML 注释：<b>&lt;!-- 钥匙轮换完毕。旧钥匙作废，新钥匙无主。 --&gt;</b><span class="badge fiction">虚构案情元素</span></p>
+    </div>
+
+    <h3>真相</h3>
+    <div class="truth">
+      <p>白夜没有跑路，也没有被招安。<b>他把自己“自动化”掉了</b>：最后一提交 <b>chore: rotate keys</b>，是他在把仓库的钥匙交给 Agent 流水线——从那天起，仓库由 skill 包 + Agent 原生工具接管维护，他本人退到幕后，不再以人的身份出现。</p>
+    </div>
+
+    <h3>复盘</h3>
+    <p><b>线索一 → 排除“跑路”：</b>风口正盛——一个做红队技能包的人，在红队技能包最热的一夜，没有跑路的理由。单日 +1,716⭐ 断层登顶，82 个技能、681 个真实漏洞模式，热度正处顶峰。</p>
+    <p><b>线索二 → 指向真相：</b>维护这件事本身，正在变得不需要人——“Making ALL Software Agent-Native”，让所有软件都变成 Agent 能直接使唤的命令行。换钥匙不是把门锁上，是把钥匙交出去：交给 Agent 流水线。</p>
+    <p><b>线索三 → 烟雾弹：</b>指向“卷走一切跑路”，看似最刺激的解释。但下载器再全，也只能解释“拿走了东西”，解释不了一个人的消失；而且白夜的仓库至今公开在原地，代码一行业没少。拿东西跑路的人，不会把仓库原样留在原地、只换一把锁。</p>
+    <p><b>线索四 → 佐证真相：</b>有人在白夜消失的第一时间就把仓库整份复制走了——是来接应他的人，还是等着接手的人？新账号 keyholder-0 当夜 03:12 注册、03:27 fork，零关注、零其他仓库、默认头像，fork 后没有任何公开动作，只是把仓库整份复制走了一份。钥匙有了新的持有人。</p>
+    <p><b>线索五 → 锁定真相：</b>他换钥匙时就写好了这句话：新钥匙不属于任何人——那它属于谁？README 底部的 HTML 注释写着“钥匙轮换完毕。旧钥匙作废，新钥匙无主。”无主的钥匙，只能属于不再以人的身份出现的流水线。</p>
+
+    <p class="note">虚构与真实：维护者“白夜”、他的仓库 baiye/redline-skills、他 2026-11-23 凌晨 02:47 的最后一次提交 <b>chore: rotate keys</b>、他换钥匙后失联，以及三条线索与他之间的关联推断，全部是虚构的案情。周三追加的两条线索（来历不明的 fork 与 README 里的注释）同样是虚构的案情元素。线索一至三中出现的仓库名、star 数、fork 数、单日涨幅、仓库简介，均取自 2026-11-23 GitHub Python 趋势日报，并于当日 09:54（北京时间）逐一经 GitHub API 实查核对，数字与日报一致（实查时仍在缓慢上涨）。</p>
+  </div>
 
   <div class="case" id="case-001">
     <div class="date">案件 001 · 发案 2026-11-16 · 追加线索 2026-11-18 · 揭晓 2026-11-22<span class="badge closed">已破</span></div>
@@ -91,7 +136,7 @@
     <p class="note">虚构与真实：维护者“老K”、仓库 oldk/midnight-skills、2026-11-16 凌晨 03:12 的最后提交、他当晚 star 暴涨后失联，以及线索与他之间的关联推断，全部是虚构的案情；线索四（来历不明的 fork）与线索五（README 里的暗语）同样是虚构的案情元素。线索一至三中出现的仓库名、star 数、fork 数、单日涨幅、仓库简介，均取自 2026-11-16 GitHub Python 趋势日报，并于当日 09:55（北京时间）逐一在 GitHub 仓库页实查核对。</p>
   </div>
 
-  <div class="next">第二案将于周一发案，敬请期待。</div>
+  <div class="next">第三案将于周一发案，敬请期待。</div>
   <footer>银色实验室 · 开源侦探社（IDEA-140）· 每周一桩短案 · <a href="index.html">回实验室</a></footer>
 </div>
 </body>
