@@ -43,7 +43,56 @@
   <h1>开源侦探社 · 案件档案</h1>
   <p class="sub">每周一桩短案：周一发案、周三追加线索、周日揭晓真相。案情是虚构的，线索里的数据是真的，都能查到。</p>
   <div class="how">玩法：<b>周一</b>发案情与前三条线索，<b>周三</b>追加两条线索，<b>周日</b>揭晓真相并逐条复盘每条线索当时指向哪、哪条是烟雾弹。每案破后，完整档案（案情、全部线索、真相、复盘）归档在此页。</div>
-  <p class="stats">已破 2 案 · 待破 0 案</p>
+  <p class="stats">已破 3 案 · 待破 0 案</p>
+
+  <div class="case" id="case-004">
+    <div class="date">案件 004 · 发案 2026-12-07 · 追加线索 2026-12-09 · 揭晓 2026-12-13<span class="badge closed">已破</span></div>
+    <div class="title"><span class="no">No.004</span>挪进文件夹的人</div>
+
+    <h3>案情</h3>
+    <p>维护者“阿构”失踪了。</p>
+    <p>他独自维护着一个 agent 工作区脚手架技能包仓库 agou/workspace-kit，专门帮人把乱文件夹收拾成能直接开工的工作区。最后一次提交停在今天凌晨 05:17，只有一行：<b>refactor: move everything into place</b>。</p>
+    <p>他把一切都挪到了位子上，然后人就没了——没有新 issue 回复、没有告别帖、没有交接说明，仓库还开着，人却从开源世界里消失了。</p>
+    <p>他是被大厂招安了？被人从文件夹里偷走了？还是……根本就没离开过，只是换了个样子继续出现？</p>
+    <p>现场只剩 3 条线索。案情是虚构的，线索里的数据是真的，都能查到。</p>
+
+    <h3>线索</h3>
+    <div class="clue">
+      <p><b>线索一：</b>失踪的同一夜，GitHub Python 日榜头条 RinDig/icm-architect 单日 +2,723⭐，断层领先全榜，总星 7,341（实查 7,367）、fork 641（实查 642）。它不写代码、不跑模型，只干一件事：把文件夹结构本身当成 agent 架构，任何流程、想法或问题都能被“设计”成一个 ICM 工作区。阿构失踪的那一夜，正是“文件夹即架构”最热的一夜。</p>
+      <p class="tag">来源：GitHub 趋势日报 2026-12-07，2026-12-07 09:58 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索二：</b>同日上榜的 Alishahryar1/free-claude-code，总星 77,802（实查 77,806）、fork 12,148（实查 12,149），单日 +736⭐。Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode 再加 6 个 harness，一口气全给免费额度，号称 1.3B+ 免费 token。白嫖正当红——想同时养好几个身份，现在一分钱都不用花。</p>
+      <p class="tag">来源：GitHub 趋势日报 2026-12-07，2026-12-07 09:58 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索三：</b>同日上榜的 BitterSecurity/Decepticon，总星 7,848（实查 7,859）、fork 1,567（实查 1,568），单日 +73⭐，面向红队的自主黑客 agent。阿构失踪前，是不是自己的红队 agent 反水，把他本人当成了渗透目标？<span class="badge herring">烟雾弹</span></p>
+      <p class="tag">来源：GitHub 趋势日报 2026-12-07，2026-12-07 09:58 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索四：</b>今天早上 08:10，一个来历不明的 fork 出现在 icm-architect 身后：mrodgersjs-web/icm-architect。fork 下来 19 分钟内连推 3 个提交（08:17、08:22、08:29），全是往上游里加一个全新的 rig/ 层，提交信息写明「Upstream icm-architect method is untouched」——上游原封不动，新层已经开工。同期其他新 fork 的最后推送时间全停在 10 月 24 日上游原样，只有这一个动了手。更怪的是：fork 挂在 mrodgersjs-web 名下，提交署名却是另一个账号 rodgemd1-lgtm。</p>
+      <p class="tag">来源：2026-12-09 约 10:00 CST GitHub API 实查</p>
+    </div>
+    <div class="clue">
+      <p><b>线索五：</b>icm-architect 的 README 里藏着一句话，读起来像一句供词：「One agent, reading the right files at the right moment, does the work of a multi-agent framework.」——一个 agent，在正确的时间读正确的文件，就能干一个多 agent 框架的活。同一页还写着 walk test 的规矩：一个没有记忆的 agent，必须仅凭文件本身就能认路、干活、汇报状态。</p>
+      <p class="tag">来源：RinDig/icm-architect README.md 原文，2026-12-09 约 10:00 CST GitHub API 实查</p>
+    </div>
+
+    <h3>真相</h3>
+    <div class="truth">
+      <p>阿构没有失踪，也没有被招安，更没有被自己的红队 agent 黑掉。<b>他把自己“重构”掉了</b>：像 icm-architect 把文件夹当成架构一样，他把自己的公开身份按文件夹拆成了几个小号——一个管代码、一个管文档、一个回 issue、一个发 release。旧账号停更，是因为里面已经什么都不剩了；每个新账号都在自己的角落里活跃，提交信息风格、typo 习惯、凌晨提交的时间点都和他一模一样。<b>refactor: move everything into place</b> 挪的不是代码，是他自己——他把自己挪进了文件夹里。</p>
+    </div>
+
+    <h3>复盘</h3>
+    <p><b>线索一 → 给出手法：</b>重构是手法——失踪那一夜最火的仓库，讲的正是把文件夹变成架构；一个靠收拾文件夹吃饭的人，没有跑路的理由，挪位置才是他的本行。RinDig/icm-architect 单日 +2,723⭐，把文件夹结构本身当成 agent 架构。</p>
+    <p><b>线索二 → 给出条件：</b>多身份零成本——免费额度遍地，他的新身份们不用花一分钱就能接着干活；而且免费正当红，他没有为钱走的理由。Alishahryar1/free-claude-code 一口气给十来个 harness 免费额度，号称 1.3B+ 免费 token。</p>
+    <p><b>线索三 → 烟雾弹：</b>指向“被自己的红队 agent 黑了”，看似最刺激的解释。但被黑会留下一片狼藉——force-push、删分支、新密钥、勒索留言，总得有一样。阿构的仓库干干净净：没有一次 force-push，没有删过的分支，没有换过的密钥。黑客是拆东西的，他走的时候东西全在原位，只是换了个位置——那不是入侵，是搬家。</p>
+    <p><b>线索四 → 佐证真相：</b>新身份连夜开工——旧仓库原封不动，新的一层已经开始干活；而且 fork 挂的名和提交的人不是同一个，身份在这里是可以拆开用的。mrodgersjs-web/icm-architect fork 后 19 分钟内连推 3 个提交加 rig/ 层，提交署名却是 rodgemd1-lgtm；同期其他新 fork 全停在上游原样，只有这一个动了手。</p>
+    <p><b>线索五 → 锁定真相：</b>一个人干几个人的活，不需要几个人，只需要几份文件在正确的位置上；没有记忆也不要紧，文件会替他记住他是谁。“One agent, reading the right files at the right moment, does the work of a multi-agent framework.”——一个没有记忆的 agent，仅凭文件本身就能认路、干活、汇报状态。阿构拆出去的每个小号，都是这样一份文件。</p>
+    <p><b>读者猜测：</b>2026-12-07，有读者押了线索三——正中烟雾弹。</p>
+
+    <p class="note">虚构与真实：维护者“阿构”、他的仓库 agou/workspace-kit、他 2026-12-07 凌晨 05:17 的最后一次提交 <b>refactor: move everything into place</b>、他挪完位置后失联，以及线索与他之间的关联推断，全部是虚构的案情。线索一至三中出现的仓库名、star 数、fork 数、单日涨幅、仓库简介，均取自 2026-12-07 GitHub Python 趋势日报，并于当日 09:58（北京时间）逐一经已认证的 GitHub API 实查核对，数字与日报一致（实查时仍在缓慢上涨）。线索四的 fork 与提交、线索五的 README 原文，于 2026-12-09 约 10:00（北京时间）经 GitHub API 实查。</p>
+  </div>
 
   <div class="case" id="case-002">
     <div class="date">案件 002 · 发案 2026-11-23 · 追加线索 2026-11-25 · 揭晓 2026-11-29<span class="badge closed">已破</span></div>
@@ -136,7 +185,7 @@
     <p class="note">虚构与真实：维护者“老K”、仓库 oldk/midnight-skills、2026-11-16 凌晨 03:12 的最后提交、他当晚 star 暴涨后失联，以及线索与他之间的关联推断，全部是虚构的案情；线索四（来历不明的 fork）与线索五（README 里的暗语）同样是虚构的案情元素。线索一至三中出现的仓库名、star 数、fork 数、单日涨幅、仓库简介，均取自 2026-11-16 GitHub Python 趋势日报，并于当日 09:55（北京时间）逐一在 GitHub 仓库页实查核对。</p>
   </div>
 
-  <div class="next">第三案将于周一发案，敬请期待。</div>
+  <div class="next">第五案将于周一发案，敬请期待。</div>
   <footer>银色实验室 · 开源侦探社（IDEA-140）· 每周一桩短案 · <a href="index.html">回实验室</a></footer>
 </div>
 </body>
